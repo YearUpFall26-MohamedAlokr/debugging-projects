@@ -18,11 +18,9 @@ public class AlbumPlay {
     private String artistName;
 
     // Constructor with denormalized fields
-    public AlbumPlay(long playId, int userId, int albumId, LocalDateTime playedAt,
+    public AlbumPlay( LocalDateTime playedAt,
                      boolean completed, String albumTitle, String artistName) {
-        this.playId = playId;
-        this.userId = userId;
-        this.albumId = albumId;
+
         this.playedAt = playedAt;
         this.completed = completed;
         this.albumTitle = albumTitle;
@@ -30,8 +28,8 @@ public class AlbumPlay {
     }
 
     // Constructor without denormalized fields
-    public AlbumPlay(long playId, int userId, int albumId, LocalDateTime playedAt, boolean completed) {
-        this(playId, userId, albumId, playedAt, completed, null, null);
+    public AlbumPlay(LocalDateTime playedAt, boolean completed) {
+        this( playedAt, completed, null, null);
     }
 
     // Getters

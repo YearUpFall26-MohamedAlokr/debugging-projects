@@ -38,15 +38,12 @@ public class AlbumPlayDao {
 
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
-                    long playId = results.getLong("play_id");
-                    int uid = results.getInt("user_id");
-                    int albumId = results.getInt("album_id");
                     LocalDateTime playedAt = results.getTimestamp("played_at").toLocalDateTime();
                     boolean completed = results.getBoolean("completed");
                     String albumTitle = results.getString("album_title");
                     String artistName = results.getString("artist_name");
 
-                    plays.add(new AlbumPlay(playId, uid, albumId, playedAt, completed, albumTitle, artistName));
+                    plays.add(new AlbumPlay(playedAt, completed, albumTitle, artistName));
                 }
             }
 
