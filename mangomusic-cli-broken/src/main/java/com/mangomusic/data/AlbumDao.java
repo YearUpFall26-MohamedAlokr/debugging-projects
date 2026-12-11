@@ -62,7 +62,7 @@ public class AlbumDao {
         String query = "SELECT al.album_id, al.artist_id, al.title, al.release_year, ar.name as artist_name " +
                 "FROM albums al " +
                 "JOIN artists ar ON al.artist_id = ar.artist_id " +
-                "WHERE ar.primary_genre = '" + genre + "' " +
+                "WHERE ar.primary_genre = ? " +
                 "ORDER BY al.title";
 
         try {
